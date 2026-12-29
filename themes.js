@@ -106,10 +106,10 @@ const THEMES = [
             ['Seeing Myself, Susan Blackmore', 'Une psychologue vit une sortie du corps, enquête et devient sceptique. En anglais.'],
           ] },
           { title: 'À voir et à écouter', items: [
-            ['Guide vers le voyage astral', 'Playlist YouTube.', 'https://www.youtube.com/watch?v=cS-mwDX2Syo'],
-            ['Méditation guidée', 'Vidéo YouTube.', 'https://www.youtube.com/watch?v=jHCTJyFjPk4'],
-            ["Yoga nidra et projection astrale", 'Vidéo YouTube.', 'https://www.youtube.com/watch?v=upOJc8OSEBA'],
-            ["L'état vibratoire, méthode VELO", 'Vidéo YouTube.', 'https://www.youtube.com/watch?v=m4V_DBqTIQU'],
+            ['Méditation guidée pour le voyage astral', 'Gaia Meditation, YouTube.', 'https://www.youtube.com/watch?v=cS-mwDX2Syo'],
+            ['Astral Projection 3D Experience', 'Your Youniverse, YouTube, en anglais. Au casque.', 'https://www.youtube.com/watch?v=jHCTJyFjPk4'],
+            ['Yoga Nidra for Astral Projection', 'RosalieYoga, YouTube, en anglais.', 'https://www.youtube.com/watch?v=upOJc8OSEBA'],
+            ["Sortie hors du corps : la technique VELO", 'Borvo voyageur de la conscience, YouTube.', 'https://www.youtube.com/watch?v=m4V_DBqTIQU'],
           ] },
         ],
         care: "Évite ces pratiques si tu traverses une période fragile, si tu as des antécédents de psychose ou de dissociation, ou si tu dors mal. Une expérience qui t'angoisse ou se répète mérite d'en parler à un médecin.",
@@ -174,7 +174,7 @@ const THEMES = [
         sources: [['Synthèse sur les battements binauraux, 2023', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10198548/']],
         shelves: [
           { title: 'À creuser', items: [
-            ['La respiration déréflexive', 'Vidéo YouTube.', 'https://www.youtube.com/watch?v=Zx_DhxRFS4k'],
+            ['La respiration qui te détache de ton corps', 'La respiration déréflexive, par Borvo voyageur de la conscience, YouTube.', 'https://www.youtube.com/watch?v=Zx_DhxRFS4k'],
             ['Cerveau et méditation, Matthieu Ricard et Wolf Singer', 'Un moine et un neuroscientifique en dialogue.'],
             ['Uttarabodhi', "Le mudra dit « de l'éveil » : doigts croisés, index et pouces joints. Un geste de concentration, sans preuve d'un pouvoir propre."],
           ] },
@@ -348,6 +348,11 @@ const THEMES = [
           "Pourquoi des êtres, et pas seulement des formes ? Personne n'a de réponse satisfaisante.",
         ],
         sources: [['Dean et ses collègues, Scientific Reports, 2019', 'https://www.nature.com/articles/s41598-019-45812-w']],
+        shelves: [
+          { title: 'À voir', items: [
+            ['DMTx Breakthrough Panel', 'Table ronde avec Graham Hancock, Andrew Gallimore et Rick Strassman, YouTube, en anglais.', 'https://www.youtube.com/watch?v=Myq_Hc_39aI'],
+          ] },
+        ],
         tease: "Plus bas : les champignons entrent à l'hôpital.",
       },
       {
@@ -427,7 +432,7 @@ const THEMES = [
         ],
         shelves: [
           { title: 'À voir et à écouter', items: [
-            ['Une ancienne civilisation avancée ?', 'Documentaire, YouTube.', 'https://www.youtube.com/watch?v=EHs6Gj7Cxzg'],
+            ["BAM, bâtisseurs de l'ancien monde", 'Documentaire de Jayan Films, YouTube. Il défend la thèse de la civilisation oubliée.', 'https://www.youtube.com/watch?v=EHs6Gj7Cxzg'],
             ['Mouvers, épisode 66', 'Podcast, Spotify.', 'https://open.spotify.com/episode/5cf66wuS8MzO3JL7xOBtIK'],
           ] },
         ],
