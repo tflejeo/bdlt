@@ -1,8 +1,6 @@
-# Welcome to the Rabbit Hole
+# Bienvenue dans le terrier (du lapin blanc)
 
-Un site pour explorer des sujets ésotériques à son rythme, du plus banal au plus débattu. On explore, on ne convertit personne.
-
-Maquette : un premier terrier, la décorporation, en cinq niveaux.
+Un site pour explorer des sujets ésotériques à son rythme, du plus banal au plus débattu. On choisit un terrier, le lapin creuse, on descend tant que ça intrigue.
 
 ## Lancer
 
@@ -10,16 +8,13 @@ Site statique, sans installation : ouvrir `index.html`, ou `python3 -m http.serv
 
 ## Fichiers
 
-- `index.html` : tous les textes, un `<section class="level">` par niveau
-- `style.css` : couleurs de chaque niveau (`body[data-level]`)
-- `app.js` : navigation, illustrations, réponses gardées dans le navigateur
+- `themes.js` : tous les textes. Un thème = un terrier, un élément de `levels` = un niveau
+- `world.js` : le décor et le lapin, dessinés en continu dans un `<canvas>`
+- `app.js` : navigation, questions, réponses gardées dans le navigateur
+- `style.css` : mise en page
+
+Un nouveau thème demande aussi son emblème dans `emblems` (`world.js`), au même rang.
 
 ## Règle éditoriale
 
-Chaque niveau donne les récits, les études, l'avis du sceptique et ce qui reste ouvert. Un chiffre a sa source. Pas de praticien recommandé.
-
-## À faire
-
-- Choisir de vraies vidéos (les liens ouvrent des recherches YouTube)
-- Comparer sa réponse à celle des autres visiteurs (demande une base de données)
-- Creuser les autres terriers
+Chaque niveau donne les récits, les études, l'avis du sceptique et ce qui reste ouvert. Un chiffre a sa source. Pas de vendeur ni de praticien recommandé, aucun moyen d'obtenir des substances.

@@ -2,196 +2,36 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>Welcome to the Rabbit Hole</title>
-<meta name="claude:search" content="Maquette d'un site d'exploration en français : un terrier illustré à descendre en cinq niveaux sur la décorporation, du sursaut d'endormissement aux questions ouvertes. On indique à quel point on y croit de 0 à 10 avant et après, on répond à une question par niveau et on lit récits, études et objections. Récit interactif, quiz, voyage astral, sortie du corps.">
-<meta name="description" content="Un terrier, cinq niveaux, aucune obligation d'y croire. Première descente : la décorporation.">
+<title>Bienvenue dans le terrier</title>
+<meta name="claude:search" content="Maquette d'un site d'exploration en français. Un lapin blanc animé creuse son terrier : on choisit un sujet (sortie du corps, souffle, mort, intuition, visions, pierres anciennes), puis on descend niveau par niveau entre récits, études, avis sceptique et questions ouvertes. Récit interactif, terrier du lapin blanc, rabbit hole.">
+<meta name="description" content="Choisis un sujet, suis le lapin blanc, creuse aussi loin que ça t'intrigue. On explore, on ne convertit personne.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
-<body data-level="0">
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="rabbit" viewBox="0 0 130 160">
-    <g fill="#fff8ee">
-      <ellipse cx="50" cy="32" rx="10" ry="32" transform="rotate(-14 50 32)"/>
-      <ellipse cx="74" cy="30" rx="10" ry="32" transform="rotate(8 74 30)"/>
-      <ellipse cx="78" cy="118" rx="42" ry="40"/><circle cx="58" cy="76" r="27"/><circle cx="118" cy="130" r="12"/>
-    </g>
-    <path d="M44 146q34 22 72-6q6-14 3-30q-20 36-75 36z" fill="#e3cfc6"/>
-    <ellipse cx="51" cy="34" rx="4.5" ry="22" transform="rotate(-14 51 34)" fill="#ff9aa8"/>
-    <ellipse cx="74" cy="32" rx="4.5" ry="22" transform="rotate(8 74 32)" fill="#ff9aa8"/>
-    <ellipse cx="48" cy="150" rx="20" ry="8" fill="#fff8ee"/><ellipse cx="92" cy="151" rx="26" ry="8" fill="#fff8ee"/>
-    <circle cx="48" cy="72" r="4.5" fill="#2a1620"/><circle cx="46.500" cy="70.500" r="1.500" fill="#fff"/>
-    <ellipse cx="33" cy="82" rx="4" ry="3" fill="#ff7d90"/>
-  </symbol>
-</svg>
-
+<body>
+<canvas id="world" aria-hidden="true"></canvas>
 <header>
-  <a class="brand" href="#surface">Rabbit Hole</a>
-  <nav id="rail" aria-label="Profondeur"></nav>
+  <a class="brand" href="#surface">Le terrier</a>
+  <nav id="depth" aria-label="Profondeur"></nav>
 </header>
-
-<main>
-
-<section id="surface" class="level" data-n="0">
-  <div class="scene">
-    <svg viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-      <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#7cc4e4"/><stop offset="1" stop-color="#d5eee6"/></linearGradient>
-      <radialGradient id="pit"><stop offset=".25" stop-color="#170d1c"/><stop offset="1" stop-color="#5a2347"/></radialGradient></defs>
-      <path fill="url(#sky)" d="M0 0h1200v520H0z"/>
-      <circle cx="930" cy="110" r="52" fill="#fff3c4"/>
-      <g fill="#fff" opacity=".85"><path d="M170 130q10-34 46-28q22-34 58-8q38-6 40 36z"/><path d="M660 90q8-24 34-20q16-24 42-6q28-4 30 26z"/></g>
-      <path fill="#9ccf9b" d="M0 300q190-90 400-20t420-20t380 10v250H0z"/>
-      <path fill="#64ab6b" d="M0 370q260-90 560-30t640-30v210H0z"/>
-      <path fill="#33724a" d="M0 440q330-70 640-30t560-10v120H0z"/>
-      <ellipse cx="600" cy="432" rx="172" ry="52" fill="#7b4a2b"/>
-      <ellipse cx="600" cy="437" rx="150" ry="41" fill="#54301f"/>
-      <ellipse cx="600" cy="442" rx="128" ry="32" fill="url(#pit)"/>
-      <ellipse cx="750" cy="434" rx="56" ry="10" fill="#2c6340"/>
-      <use href="#rabbit" x="690" y="290" width="118" height="146"/>
-      <g stroke="#2c6340" stroke-width="5" stroke-linecap="round" fill="none"><path d="M414 448q-4-28-18-38M420 448q2-30 14-44M426 450q8-18 22-24M760 482q-4-22-14-30M766 482q2-24 12-34"/></g>
-      <g fill="#ff7d90"><circle cx="330" cy="452" r="8"/><circle cx="905" cy="466" r="8"/><circle cx="960" cy="434" r="6"/></g>
-    </svg>
-  </div>
-  <div class="wrap intro">
-    <div>
-      <h1>Welcome to the Rabbit Hole</h1>
-      <p class="lead">Un terrier, cinq niveaux. En haut, ce que tout le monde connaît. En bas, ce que personne n'a tranché. Tu descends tant que ça t'intrigue et tu remontes quand tu veux.</p>
-      <p>Première descente : <strong>la décorporation</strong>, cette impression de quitter son corps et de se voir d'en haut.</p>
+<main id="main">
+  <section id="home">
+    <div class="title">
+      <h1>Bienvenue dans le terrier <span>du lapin blanc</span></h1>
     </div>
-    <form class="panel" id="start-form">
-      <label for="start">Avant de descendre : peut-on vraiment sortir de son corps ?</label>
-      <div class="gauge"><input id="start" type="range" min="0" max="10" value="2"><output for="start">2</output></div>
-      <div class="ends"><span>0, foutaises</span><span>10, j'en suis sûr</span></div>
-      <button class="go">Suivre le lapin</button>
-    </form>
-  </div>
-  <div class="wrap others">
-    <h2>Les autres terriers</h2>
-    <p>Pas encore creusés : la réincarnation, les expériences de mort imminente, les constellations familiales.</p>
-  </div>
-</section>
-
-<section id="niveau-1" class="level" data-n="1" data-art="lit" data-prev="surface" data-next="niveau-2" data-tease="Plus bas : le corps dort, toi non.">
-  <h1>La chute dans le lit</h1>
-  <p class="lead">Tu t'endors, le sol se dérobe, tu sursautes. Ton corps vient de t'envoyer une fausse information, et tu y as cru.</p>
-  <fieldset class="ask"><legend>Ça t'est déjà arrivé ?</legend>
-    <button data-r="Comme à énormément de monde. Personne n'en conclut qu'il est vraiment tombé : garde cette idée pour la suite.">Oui, souvent</button>
-    <button data-r="C'est banal et sans gravité dans la plupart des cas. L'intéressant est ailleurs : la sensation était convaincante.">Une fois ou deux</button>
-    <button data-r="Ou tu ne t'en souviens pas : l'endormissement laisse peu de traces en mémoire.">Jamais</button>
-  </fieldset>
-  <div class="facets">
-    <article><h2>Ce qu'on raconte</h2><p>Une marche ratée, un trou, une chute de quelques mètres. Parfois une image ou un bruit accompagne le sursaut.</p></article>
-    <article><h2>Ce qu'on a étudié</h2><p>On parle de sursaut hypnique : une contraction brève des muscles à la frontière entre veille et sommeil.</p></article>
-    <article><h2>L'avis du sceptique</h2><p>Le cerveau change de régime et interprète mal les signaux du corps. Rien de mystérieux.</p></article>
-    <article><h2>Ce qui reste ouvert</h2><p>On ne sait pas précisément pourquoi il existe, ni pourquoi il prend si souvent la forme d'une chute.</p></article>
-  </div>
-</section>
-
-<section id="niveau-2" class="level" data-n="2" data-art="lune" data-prev="niveau-1" data-next="niveau-3" data-tease="Plus bas : une électrode, et la patiente se voit d'en haut.">
-  <h1>Le corps dort, toi non</h1>
-  <p class="lead">Réveillé, incapable de bouger, avec parfois la certitude que quelqu'un est dans la pièce. Ou l'inverse : endormi, et conscient de rêver.</p>
-  <fieldset class="ask"><legend>Lequel as-tu vécu ?</legend>
-    <button data-r="Impressionnant, mais connu. Beaucoup de récits de sortie du corps commencent exactement là.">La paralysie du sommeil</button>
-    <button data-r="Tu sais donc qu'on peut être lucide dans un monde fabriqué par son cerveau. C'est l'argument préféré des sceptiques, et le terrain de jeu des explorateurs.">Le rêve lucide</button>
-    <button data-r="Tu descends donc en terrain inconnu.">Aucun des deux</button>
-  </fieldset>
-  <div class="facets">
-    <article><h2>Ce qu'on raconte</h2><p>Une présence, un poids sur la poitrine, des vibrations, puis la sensation de flotter au-dessus du lit.</p></article>
-    <article><h2>Ce qu'on a étudié</h2><p>Une synthèse portant sur plus de 36 000 personnes estime qu'environ 8 % de la population générale connaît au moins un épisode de paralysie, et 28 % des étudiants. Le rêve lucide, lui, a été démontré en laboratoire par des signaux oculaires convenus à l'avance avec les dormeurs.</p></article>
-    <article><h2>L'avis du sceptique</h2><p>En sommeil paradoxal, les muscles sont bloqués. Si l'esprit se réveille avant eux, le rêve déborde dans la chambre.</p></article>
-    <article><h2>Ce qui reste ouvert</h2><p>Un rêve particulièrement réaliste et une « sortie » sont-ils la même expérience ? Ceux qui ont vécu les deux disent souvent que non.</p></article>
-  </div>
-  <p class="src">Source : <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3156892/">Sharpless et Barber, synthèse sur la paralysie du sommeil</a>. D'autres synthèses donnent des taux bien plus élevés, selon la méthode.</p>
-</section>
-
-<section id="niveau-3" class="level" data-n="3" data-art="cerveau" data-prev="niveau-2" data-next="niveau-4" data-tease="Plus bas : un rapport militaire, et une page qui manque.">
-  <h1>L'interrupteur</h1>
-  <p class="lead">En 2002, des médecins suisses examinent une patiente épileptique. Ils stimulent un point précis de son cerveau, et elle se voit allongée dans son lit, depuis le plafond.</p>
-  <fieldset class="ask"><legend>Qu'est-ce que ça prouve, pour toi ?</legend>
-    <button data-r="C'est la lecture la plus économe. Elle explique la sensation, même si déclencher une expérience ne dit pas toujours tout de son origine.">Que tout se passe dans le cerveau</button>
-    <button data-r="C'est la réponse des croyants : l'électrode ouvrirait une porte. L'idée est séduisante, mais personne n'a trouvé comment la tester.">Que le cerveau ouvre une porte</button>
-    <button data-r="Position solide. Il s'agit d'une seule patiente.">Pas grand-chose encore</button>
-  </fieldset>
-  <div class="facets">
-    <article><h2>Ce qu'on raconte</h2><p>Se voir de dessus, léger, calme, avec une vue nette de la pièce. Environ une personne sur dix dit l'avoir vécu un jour, selon les chiffres repris dans la presse.</p></article>
-    <article><h2>Ce qu'on a étudié</h2><p>La stimulation du gyrus angulaire droit a reproduit l'effet plusieurs fois chez cette patiente. En 2007, Henrik Ehrsson a créé une illusion voisine chez des volontaires en bonne santé, avec des caméras et des lunettes vidéo.</p></article>
-    <article><h2>L'avis du sceptique</h2><p>Se sentir « dans » son corps est une construction du cerveau, à partir de la vue, du toucher et de l'équilibre. Quand le montage rate, on se retrouve ailleurs.</p></article>
-    <article><h2>Ce qui reste ouvert</h2><p>Les illusions de laboratoire restent plus faibles que les récits spontanés. On ne sait pas si c'est une différence de degré ou de nature.</p></article>
-  </div>
-  <p class="src">Sources : <a href="https://www.nature.com/articles/419269a">Blanke et ses collègues, Nature, 2002</a> et <a href="https://pubmed.ncbi.nlm.nih.gov/17717177/">Ehrsson, Science, 2007</a>. Prévalence : <a href="https://www.sciencedaily.com/releases/2007/08/070823141057.htm">ScienceDaily</a>.</p>
-</section>
-
-<section id="niveau-4" class="level" data-n="4" data-art="dossier" data-prev="niveau-3" data-next="niveau-5" data-tease="Plus bas : ceux qui essaient, et ce qu'on ne sait pas.">
-  <h1>La page 25</h1>
-  <p class="lead">En 1983, un officier de l'armée américaine rend un rapport très sérieux sur une méthode pour sortir de son corps. Des années plus tard, on le retrouve dans les archives de la CIA. Il manque une page.</p>
-  <fieldset class="ask"><legend>Ta première réaction ?</legend>
-    <button data-r="Un document officiel prouve que quelqu'un s'est posé la question, pas que la réponse est oui.">S'ils ont enquêté, il y a quelque chose</button>
-    <button data-r="La guerre froide a en effet financé beaucoup de pistes étranges, par peur que l'autre camp les trouve en premier.">L'armée a testé n'importe quoi</button>
-    <button data-r="Comme beaucoup de monde. La CIA a répondu ne pas l'avoir. Une copie a refait surface plus tard, sans authentification officielle.">Où est la page 25 ?</button>
-  </fieldset>
-  <div class="facets">
-    <article><h2>Ce qu'on raconte</h2><p>Robert Monroe, homme de radio, dit avoir commencé à quitter son corps en 1958, sans l'avoir cherché. Il en tire un livre en 1971, puis un institut et une méthode sonore : le « Gateway ».</p></article>
-    <article><h2>Ce qu'on a étudié</h2><p>L'étude AWARE a suivi 2 060 arrêts cardiaques dans 15 hôpitaux. Sur 101 survivants interrogés en détail, 9 % rapportaient une expérience de mort imminente et 2 % un souvenir précis d'avoir vu ou entendu la réanimation.</p></article>
-    <article><h2>L'avis du sceptique</h2><p>Le rapport de 1983 est une analyse théorique, pas une expérience contrôlée. Et dans AWARE, un seul récit a pu être recoupé avec les faits : c'est trop peu pour conclure.</p></article>
-    <article><h2>Ce qui reste ouvert</h2><p>Ce récit semble correspondre à plusieurs minutes d'arrêt cardiaque. Vraie conscience, souvenir formé juste avant ou après ? La question reste débattue.</p></article>
-  </div>
-  <p class="src">Sources : <a href="https://www.theblackvault.com/documentarchive/stargate-collection-analysis-and-assessment-of-gateway-process-9-june-1983/">le rapport Gateway et l'enquête sur la page 25, The Black Vault</a>, <a href="https://www.southampton.ac.uk/news/2014/10/07-worlds-largest-near-death-experiences-study.page">l'étude AWARE, université de Southampton</a>.</p>
-</section>
-
-<section id="niveau-5" class="level" data-n="5" data-art="etoiles" data-prev="niveau-4" data-next="fond" data-tease="Tu touches le fond.">
-  <h1>Ceux qui essaient</h1>
-  <p class="lead">Ici, plus de consensus. Des gens s'entraînent, tiennent des carnets et reviennent avec des récits. À toi de voir ce que tu en fais.</p>
-  <fieldset class="ask"><legend>Et si on te proposait d'essayer ?</legend>
-    <button data-r="Commence par un carnet de rêves au réveil : c'est la base commune à presque toutes les méthodes, et ça ne t'engage à rien.">Je tente</button>
-    <button data-r="Lire suffit largement. La pile est juste en dessous.">Je préfère lire</button>
-    <button data-r="Très bien. Un terrier se visite aussi depuis l'entrée.">Sans moi</button>
-  </fieldset>
-  <div class="facets">
-    <article><h2>Ce qu'on raconte</h2><p>Relaxation profonde, corps endormi et esprit éveillé, puis une sensation de vibration et de décollage. Les méthodes varient, le scénario se ressemble.</p></article>
-    <article><h2>Le test qui trancherait</h2><p>Lire, depuis le plafond, une image cachée que personne dans la pièce ne connaît. AWARE avait prévu ce dispositif, mais aucun patient n'a permis de le vérifier.</p></article>
-    <article><h2>L'avis du sceptique</h2><p>On trouve ce qu'on s'entraîne à trouver. Des récits semblables peuvent venir de cerveaux semblables.</p></article>
-    <article><h2>Ce qui reste ouvert</h2><p>Pourquoi cette expérience change-t-elle parfois la vie de ceux qui la vivent, qu'elle soit « réelle » ou non ?</p></article>
-  </div>
-  <div class="more">
-    <div><h2>La pile de livres</h2>
-      <ul>
-        <li><strong>Les Thanatonautes</strong>, Bernard Werber, 1994. Un roman : des explorateurs cartographient l'au-delà.</li>
-        <li><strong>Le Voyage hors du corps</strong>, Robert Monroe. Le témoignage fondateur.</li>
-        <li><strong>Seeing Myself</strong>, Susan Blackmore, en anglais. Une psychologue vit une sortie du corps, y croit, enquête et devient sceptique.</li>
-      </ul></div>
-    <div><h2>À regarder</h2>
-      <ul>
-        <li><a href="https://www.youtube.com/results?search_query=Olaf+Blanke+out+of+body">Olaf Blanke explique ses expériences</a></li>
-        <li><a href="https://www.youtube.com/results?search_query=Robert+Monroe+interview">Robert Monroe en entretien</a></li>
-        <li><a href="https://www.youtube.com/results?search_query=paralysie+du+sommeil+documentaire">La paralysie du sommeil en documentaire</a></li>
-      </ul><p class="src">Ces liens ouvrent des recherches YouTube. Une vraie sélection viendra ensuite.</p></div>
-  </div>
-  <p class="care"><strong>Avant d'essayer :</strong> évite ces pratiques si tu traverses une période fragile, si tu as des antécédents de psychose ou de dissociation, ou si tu dors mal. Si une expérience t'angoisse ou se répète, parles-en à un médecin. En cas de détresse, le 3114 répond jour et nuit en France.</p>
-</section>
-
-<section id="fond" class="level" data-n="6" data-art="fond" data-prev="niveau-5">
-  <h1>Le fond du terrier</h1>
-  <p class="lead">Même question qu'à l'entrée, sans bonne réponse : peut-on vraiment sortir de son corps ?</p>
-  <form class="panel" id="end-form">
-    <label for="end">Et maintenant, tu y crois à combien ?</label>
-    <div class="gauge"><input id="end" type="range" min="0" max="10" value="5"><output for="end">5</output></div>
-    <div class="ends"><span>0, foutaises</span><span>10, j'en suis sûr</span></div>
-    <button class="go">Voir si j'ai bougé</button>
-  </form>
-  <div id="result" aria-live="polite" hidden>
-    <div class="bar"><span>En entrant</span><i><b id="b-start"></b></i><strong id="v-start"></strong></div>
-    <div class="bar"><span>Au fond</span><i><b id="b-end"></b></i><strong id="v-end"></strong></div>
-    <p class="lead" id="verdict"></p>
-    <button id="again" class="ghost">Effacer mes réponses et remonter</button>
-  </div>
-</section>
-
+    <div class="holes">
+      <p class="lead">Choisis un trou. Le lapin creuse, tu descends tant que ça t'intrigue, et tu remontes quand tu veux.</p>
+      <ul id="themes"></ul>
+    </div>
+  </section>
+  <article id="panel" hidden></article>
 </main>
-<footer><p>Maquette. On explore, on ne convertit personne. Tes réponses restent dans ton navigateur.</p></footer>
+<noscript><p class="nojs">Le lapin a besoin de JavaScript pour creuser.</p></noscript>
+<script src="themes.js"></script>
+<script src="world.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
